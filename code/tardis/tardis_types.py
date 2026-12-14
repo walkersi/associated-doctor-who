@@ -3,11 +3,13 @@ from dataclasses import dataclass
 # container to represent shows -> these are NOT from the tardis guide API
 class Show:
     ALL_SHOWS = set()
+    ALL_SLUGS = set()
 
     def __init__(self, slug, translation):
         self.slug = slug
         self.translation = translation
         Show.ALL_SHOWS.add(self)
+        Show.ALL_SLUGS.add(slug)
 
     def __hash__(self):
         return hash(self.slug)
