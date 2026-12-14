@@ -17,10 +17,6 @@ class AbstractSlugMap:
         # generate the file path in case it does not exist
         create_nested_directory(OUTPUT_PATH)
 
-    # makes an arbitrary unique id for a slug given the context of its field (e.g. "tropes")
-    def make_id(self, field, slug):
-        return f"{field}:{slug}"
-
 # slug map loaded from file
 # use this for application-time slug lookup
 class SlugMap(AbstractSlugMap):
@@ -66,11 +62,15 @@ class GeneratingSlugMap(AbstractSlugMap):
             print("Manual slug-name map file could not be processed.") # TODO should use logger
             return
         # add them to the dictionary directly
-        for key, value in manual_map.items():
-            self.slug_dict[key] = value
-
+        for category, mappings in manual_map.items():
+            for slug, name in mappings.items():
+                self.add_mapping(category, slug, name)
+        
     def add_mapping(self, category: str, slug: str, name: str):
-        self.slug_dict[self.make_id(category, slug)] = name
+        if category not in self.slug_dict:
+            self.slug_dict[category] = {}
+
+        self.slug_dict[category][slug] = name
 
     def map_slugs_in_field(self, api_story: str, field: str):
         # get a list of dict Tardis Guide named slug objects

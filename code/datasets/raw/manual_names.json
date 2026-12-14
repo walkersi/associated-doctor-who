@@ -1,5 +1,7 @@
 {
-    "tropes:christmas-special": "Christmas Special",
-    "tropes:christmas": "Christmas",
-    "tropes:new-year": "New Year's Special"
+    "tropes": {
+        "christmas-special": "Christmas Special",
+        "christmas": "Christmas",
+        "new-year": "New Year's Special"
+    }
 }
