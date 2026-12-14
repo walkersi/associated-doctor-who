@@ -1,4 +1,4 @@
-from game.processed import Processed
+from game.processed import Processed, processed
 from datasets.story_loader import load_stories
 from tardis.tardis_types import Story, Show
  
