@@ -15,5 +15,3 @@ class Processed:
             if story.slug == story_slug and story.show in shows:
                 return story
         return None
-
-processed = Processed()

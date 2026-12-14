@@ -1,18 +1,18 @@
 from flask import Flask, g
 from flask import render_template, abort, request
 
-from game.processed import Processed
+from server.data_manager import DataManager
 from server.validation import *
 
 # set up the app
 app = Flask(__name__)
 # load the preprocessed story data just once
-processed_state = Processed()
+data_manager = DataManager()
 
 # root landing page
 @app.get('/')
 def root():
-    return render_template("page/index.html")
+    return render_template("index.html")
 
 # endpoint:
 # get 
@@ -30,8 +30,8 @@ def guess_story():
     # run application validation
     try:
         assert validate_shows(shows)
-        assert validate_story_slug(shows, target, processed_state)
-        assert validate_story_slug(shows, guess, processed_state)
+        assert validate_story_slug(shows, target, data_manager.get_processed_state())
+        assert validate_story_slug(shows, guess, data_manager.get_processed_state())
     except AssertionError:
         # invalid argument(s)
         abort(404)
