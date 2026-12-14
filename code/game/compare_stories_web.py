@@ -25,13 +25,13 @@ def compare_stories(target_story_slug: str, current_story_slug: str, shows: list
         # set intersection is the overlap
         overlapping_attributes[key] = current_attribute.intersection(target_attribute)
   
-    return compute_similarity(overlapping_attributes, processed.counts, shows, processed.trope_weights)
+    return compute_similarity(overlapping_attributes, processed.counts, shows, processed.trope_weights, processed.slug_map)
 
-def compute_similarity(overlapping_attributes: dict[str, set], counts, shows, trope_weights):
+def compute_similarity(overlapping_attributes: dict[str, set], counts, shows, trope_weights, slug_map):
     similarity_score = 0
     all_scores = {}
     for key in overlapping_attributes:
-        all_scores[key] = []
+        all_scores[key] = {}
         for attribute in overlapping_attributes[key]:
             match key:
                 # tropes scale faster than other attributes as they tend to be less meaningful
@@ -55,8 +55,10 @@ def compute_similarity(overlapping_attributes: dict[str, set], counts, shows, tr
                 adding_score = base ** find_true_count(counts, shows, key, attribute)
             similarity_score += adding_score
             # the attribute and how much of the similarity score it contributed is kept track of, for every attribute per guess
-            all_scores[key].append((attribute, adding_score))
-    return similarity_score, all_scores
+            all_scores[key][attribute] = {"name": slug_map.get_english_name(key, attribute), "score": adding_score}
+        all_scores["similarity_score"] = similarity_score
+    
+    return all_scores
 
 def compare_show(target_story, current_story, shows, counts):
 
