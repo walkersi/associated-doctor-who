@@ -22,13 +22,13 @@ Localisation of a tardisguide API-level slug to English. This offers extensibili
 ```
 
 ## Endpoints
-**GUESS Endpoint**
+**GUESS Endpoint** - given the enabled shows, the target, and a guess, calculate similarity.
 *GET /api/v1/guess?shows=...&target=...&guess=...*
 - Where shows is a comma separated list of show ids, e.g. 'new-who'.
 - Where target is the slug of the story it is trying to guess.
 - Where guess is the slug of the user's guess.
 - Server errors *404* if any of show, target, or guess slugs do not exist.
-- Server errors *403* if either of target or guess slugs do not exist given the show constraints.
+- Server errors *404* if either of target or guess slugs do not exist given the show constraints.
 - Server returns a set of fields that match with their associated weightings, and an overall similarity score (that is not percent-corrected).
 ```json
 {
@@ -43,7 +43,7 @@ Localisation of a tardisguide API-level slug to English. This offers extensibili
 }
 ```
 
-**SETUP Endpoint**
+**SETUP Endpoint** - given enabled shows, get all the stories.
 *GET /api/v1/start?shows=...*
 - Where shows is a comma separated list of show ids, e.g. 'new-who'.
 - Server errors *404* if any of show, target, or guess slugs do not exist.
