@@ -5,10 +5,21 @@ JSON exchanged over HTTP(S).
 
 **Translated slug**
 Localisation of a tardisguide API-level slug to English. This offers extensibility to other languages in the future.
+
+*In titles-only context:*
 ```json
 {"slug-id": "Localised Name"}
 ```
 
+*In general context, where slugs may refer to e.g. a trope or a character:*
+```json
+{
+    "tropes": {
+        "slug-id": "Localised Name"
+        **...**
+    } **... etc**
+}
+```
 
 ## Endpoints
 **GUESS Endpoint**
@@ -18,10 +29,19 @@ Localisation of a tardisguide API-level slug to English. This offers extensibili
 - Where guess is the slug of the user's guess.
 - Server errors *404* if any of show, target, or guess slugs do not exist.
 - Server errors *403* if either of target or guess slugs do not exist given the show constraints.
-- Server returns 
-
-**HINT Endpoint**
-**
+- Server returns a set of fields that match with their associated weightings, and an overall similarity score (that is not percent-corrected).
+```json
+{
+    "characters": {
+        "clara-oswald": {
+            "name": "Clara Oswald",
+            "score": 0.95
+        }
+    },
+    "writers": { **... writers** },
+    "similarity_score": 17.23
+}
+```
 
 **SETUP Endpoint**
 *GET /api/v1/start?shows=...*
