@@ -39,7 +39,7 @@ def serialise_to_file(object_like, path, pretty=False):
         file.write(serialise(object_like, pretty=pretty))
 
 # returns None if file could not be found
-def deserialise_from_file(path, target_class):
+def deserialise_from_file(path, target_class=dict):
     try:
         with open(path, "r") as file:
             return deserialise(file.read(), target_class)
