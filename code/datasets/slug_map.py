@@ -30,9 +30,9 @@ class SlugMap(AbstractSlugMap):
 
     # where category is from the story_transients API lookup types
     def get_english_name(self, category, slug):
-        id = self.make_id(category, slug)
-        if id in self.slug_dict:
-            return self.slug_dict[id]
+        if category in self.slug_dict:
+            if slug in self.slug_dict[category]:
+                return self.slug_dict[category][slug]
         else:
             return slug # slug lookup failed
 
