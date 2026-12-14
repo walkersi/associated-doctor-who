@@ -1,5 +1,5 @@
 def hint(shared_attributes, already_hinted):
-    highest = (None, 0, None)
+    highest = ("", "", 0)
     for key in shared_attributes:
         for attribute in shared_attributes[key]:
              if attribute[1] > highest[2] and attribute[0] not in already_hinted:
